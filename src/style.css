@@ -1,0 +1,151 @@
+:root {
+  color-scheme: light;
+  --forest-fog: #F6F5EC;
+  --deep-forest: #20392D;
+  --evergreen: #2C6045;
+  --bright-moss: #B7D461;
+  --autumn-copper: #9C472E;
+  --filtered-sunlight: #F1DB8B;
+  --divider: color-mix(in srgb, var(--evergreen) 25%, var(--forest-fog));
+  background: var(--forest-fog);
+  color: var(--deep-forest);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  line-height: 1.65;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+main {
+  max-width: 46rem;
+  margin-inline: auto;
+  padding: clamp(2rem, 8vw, 5rem) clamp(1rem, 5vw, 2.25rem);
+  overflow-wrap: anywhere;
+}
+
+h1,
+h2 {
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+h1 {
+  margin: 0 0 1.75rem;
+  font-size: clamp(2.5rem, 8vw, 4rem);
+  letter-spacing: -0.035em;
+}
+
+h2 {
+  margin: 2rem 0 0.75rem;
+  font-size: 1.65rem;
+}
+
+a {
+  color: var(--evergreen);
+  text-underline-offset: 0.18em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--evergreen);
+  outline-offset: 3px;
+}
+
+.tabs {
+  display: flex;
+  gap: 0.375rem;
+  border-bottom: 1px solid var(--divider);
+  margin-bottom: 0.75rem;
+}
+
+.tabs button {
+  min-height: 2.75rem;
+  padding: 0.4rem 1rem;
+  border: 0;
+  border-radius: 0;
+  border-bottom: 3px solid transparent;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tabs button[aria-selected="true"] {
+  border-bottom-color: var(--evergreen);
+  background: var(--bright-moss);
+}
+
+@media (hover: hover) {
+  a:hover {
+    color: var(--autumn-copper);
+  }
+
+  .tabs button[aria-selected="false"]:hover {
+    background: var(--filtered-sunlight);
+  }
+}
+
+.post-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.post-list li {
+  padding: 0.875rem 0 1.125rem;
+  border-bottom: 1px solid var(--divider);
+}
+
+.post-list a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-size: 1.45rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.post-list p {
+  margin: 0;
+}
+
+.back-link {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  margin-bottom: 0.875rem;
+}
+
+article p,
+article ul,
+article ol {
+  margin: 0 0 1rem;
+}
+
+article ul,
+article ol {
+  padding-inline-start: 1.5rem;
+}
+
+article li + li {
+  margin-top: 0.375rem;
+}
+
+article img {
+  max-width: 100%;
+  height: auto;
+}
+
+article pre {
+  overflow-x: auto;
+}
+
+.inline-recipe {
+  margin-top: 2rem;
+  border-top: 1px solid var(--divider);
+}
