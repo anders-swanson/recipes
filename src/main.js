@@ -7,11 +7,14 @@ const markdownFiles = import.meta.glob('../content/{meals,recipes}/*.md', {
   import: 'default',
 })
 
+const dateFormat = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeZone: 'UTC' })
+
 const posts = Object.entries(markdownFiles).map(([file, markdown]) => {
   const [, , type, filename] = file.split('/')
   const slug = encodeURIComponent(filename.slice(0, -3))
+  const frontMatter = markdown.match(/^---\r?\nposted: (\d{4}-\d{2}-\d{2})\r?\n---(?:\r?\n|$)/)
   const template = document.createElement('template')
-  template.innerHTML = micromark(markdown)
+  template.innerHTML = micromark(markdown.slice(frontMatter?.[0].length ?? 0))
   const heading = template.content.querySelector('h1')
   const intro = heading?.nextElementSibling
 
@@ -20,10 +23,11 @@ const posts = Object.entries(markdownFiles).map(([file, markdown]) => {
     source: new URL(file, location.origin).href,
     route: `#/${type}/${slug}`,
     title: heading?.textContent ?? filename.slice(0, -3),
+    posted: frontMatter?.[1] ?? '',
     summary: intro?.matches('p') ? intro.textContent : '',
     content: template.content,
   }
-}).sort((first, second) => first.title.localeCompare(second.title, 'en'))
+}).sort((first, second) => second.posted.localeCompare(first.posted) || first.title.localeCompare(second.title, 'en'))
 
 const postsBySource = new Map(posts.map(post => [post.source, post]))
 const recipesByMeal = new Map()
@@ -68,10 +72,21 @@ function renderHome(moveFocus) {
 
     for (const post of posts.filter(post => post.type === type)) {
       const item = document.createElement('li')
+      const heading = document.createElement('div')
+      heading.className = 'post-list-heading'
       const link = document.createElement('a')
       link.href = post.route
       link.textContent = post.title
-      item.append(link)
+      heading.append(link)
+
+      if (post.posted) {
+        const date = document.createElement('time')
+        date.dateTime = post.posted
+        date.textContent = dateFormat.format(new Date(post.posted))
+        heading.append(date)
+      }
+
+      item.append(heading)
 
       if (post.summary) {
         const summary = document.createElement('p')

@@ -1,3 +1,7 @@
+---
+posted: 2026-12-09
+---
+
 # Mac Salad
 
 Creamy elbow macaroni salad with Kewpie mayo, grated sweet onion, and carrot. Make it the night before and serve chilled.

@@ -1,3 +1,7 @@
+---
+posted: 2026-12-09
+---
+
 # Kalbi Short Ribs
 
 Thin-cut beef short ribs marinated with soy sauce, mirin, brown sugar, and sesame oil.

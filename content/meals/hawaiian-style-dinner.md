@@ -1,3 +1,7 @@
+---
+posted: 2026-12-09
+---
+
 # Hawaiian-style dinner
 
 Serve with plain white rice and steamed vegetables. I like broccoli, napa cabbage, and carrots.

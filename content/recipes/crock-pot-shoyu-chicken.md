@@ -1,3 +1,7 @@
+---
+posted: 2026-12-09
+---
+
 # Crock-Pot Shoyu Chicken
 
 Chicken slow-cooked until tender in soy sauce and mirin.

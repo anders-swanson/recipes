@@ -17,6 +17,8 @@ Write all recipes and meals in Markdown and serve them as pages through Vite. Th
 
 Store recipe posts in `content/recipes/` and meal posts in `content/meals/`. Start each post with a level-one title and an optional opening paragraph for the homepage preview. Link from meals to recipes using relative Markdown links.
 
+Preserve the author's wording, voice, and details when editing recipes and meals. Limit edits to typos, grammar, and Markdown formatting unless the author explicitly requests a content change.
+
 Use “Anders' Recipes” as the homepage title. Its Meals and Recipes tabs filter posts by type, with Meals selected by default.
 
 ## Node.js
